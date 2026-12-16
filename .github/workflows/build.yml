@@ -1,3 +1,4 @@
+
 name: build-apk
 on: [push, workflow_dispatch]
 jobs:
@@ -20,7 +21,12 @@ jobs:
             libffi-dev libssl-dev autopoint gettext
           pip install buildozer setuptools cython==0.29.34
       - name: Build APK
-        run: yes | buildozer android debug
+        run: |
+          yes | buildozer android debug || true
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK --licenses > /dev/null
+          $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;36.0.0"
+          yes | buildozer android debug
       - uses: actions/upload-artifact@v6
         with:
           name: gridbot-apk
