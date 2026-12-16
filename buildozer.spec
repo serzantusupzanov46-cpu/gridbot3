@@ -12,6 +12,10 @@ android.permissions = INTERNET
 android.wakelock = True
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
+p4a.branch = v2024.01.21
+android.api = 33
+android.minapi = 24
+android.ndk = 25b
 
 [buildozer]
 log_level = 2
